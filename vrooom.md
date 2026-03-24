@@ -66,20 +66,28 @@ for r, reason in redundant[:10]:
 
 ### 1.5 Memory
 ```bash
-wc -l ~/.claude/projects/*/memory/MEMORY.md 2>/dev/null || wc -l ~/.claude/projects/*/*/memory/MEMORY.md 2>/dev/null
-wc -c ~/.claude/projects/*/memory/MEMORY.md 2>/dev/null || wc -c ~/.claude/projects/*/*/memory/MEMORY.md 2>/dev/null
-ls ~/.claude/projects/*/memory/*.md 2>/dev/null | wc -l || ls ~/.claude/projects/*/*/memory/*.md 2>/dev/null | wc -l
+find ~/.claude/projects -name "MEMORY.md" 2>/dev/null | while read f; do echo "=== $f ==="; wc -l "$f"; wc -c "$f"; done
+find ~/.claude/projects -path "*/memory/*.md" 2>/dev/null | wc -l
+find ~/.claude/projects -path "*/memory/*.md" 2>/dev/null
 ```
 Read MEMORY.md and note sections that look stale (completed tasks, old dates, info duplicated in CLAUDE.md).
+
+### 1.5b Stale MCP Permissions
+Cross-reference permission rules against configured MCP servers. If you find `mcp__<name>__*` permission rules where `<name>` doesn't match any configured MCP server, flag them as stale.
+```bash
+# Get configured MCP server names from claude mcp list output
+# Compare against mcp__* permission rules in settings.local.json
+# Flag any permissions for MCPs that no longer exist
+```
 
 ### 1.6 CLAUDE.md
 ```bash
 wc -l ~/.claude/CLAUDE.md 2>/dev/null
 wc -c ~/.claude/CLAUDE.md 2>/dev/null
 ```
-Also check for project-level CLAUDE.md files:
+Also check for project-level CLAUDE.md files (limit to Projects dir to avoid slow home scan):
 ```bash
-find ~ -maxdepth 4 -name "CLAUDE.md" -not -path "*/node_modules/*" -not -path "*/.claude/plugins/*" 2>/dev/null
+find ~/Projects -maxdepth 3 -name "CLAUDE.md" -not -path "*/node_modules/*" 2>/dev/null
 ```
 
 ### 1.7 Custom Commands

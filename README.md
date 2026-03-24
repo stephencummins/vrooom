@@ -10,9 +10,9 @@ Claude Code accumulates cruft over time — stale MCP servers, redundant permiss
 
 | Area | What it finds |
 |------|--------------|
-| **MCP Servers** | Failed connections, unused servers, servers needing auth |
-| **Plugins** | Installed but unused, heavy context injectors |
-| **Permissions** | One-off commands already covered by wildcard rules |
+| **MCP Servers** | Failed connections, duplicate servers, servers needing auth |
+| **Plugins** | Installed but unused, heavy context injectors, locally disabled |
+| **Permissions** | Redundant rules covered by wildcards, stale rules for removed MCPs, one-off commands |
 | **Memory** | Stale entries, completed tasks, duplicated info |
 | **CLAUDE.md** | Size check, duplication with memory |
 | **Commands** | Size inventory |
@@ -39,8 +39,9 @@ UNDER THE HOOD
 ISSUES FOUND
 -------------
   [!!] Failed MCP: github-plugin — not connecting
+       Also have working "github" via different server — duplicate
   [!!] 44 one-off permission rules covered by existing wildcards
-  [--] Vercel plugin injecting ~8KB context every session
+  [--] 15 stale permissions for removed MCP (playwright)
   [--] 5 stale memory sections (completed tasks)
   [ok] Hooks look clean
   [ok] Commands are reasonable size
